@@ -5,6 +5,18 @@ lets Claude diagnose it, and sends you a Telegram report with **Fix / Fix + rebo
 Claude only picks from a fixed list of safe fixes (apt upgrade/autoremove/clean, snap refresh,
 journal vacuum, needrestart, restarting app services). It never runs arbitrary commands.
 
+## TL;DR
+
+- **What it is:** a weekly health check for Ubuntu/Debian servers. Claude diagnoses the results and Telegram sends you a report with **Fix / Fix + reboot / Ignore** buttons. Only a fixed list of safe fixes can run.
+- **You need:** a Telegram bot for each server (message @BotFather and send `/newbot`) and a Claude token (`claude setup-token`; one token works for all servers).
+- **Install:**
+  ```bash
+  git clone https://github.com/jpfranca-br/linux_health_check.git ~/vps-health
+  sudo bash ~/vps-health/install.sh --name MYSERVER
+  ```
+- **Then:** describe the server in `/etc/vps-health/notes.md` so normal things aren't flagged. Start from `notes/template.md`.
+- **Update:** `cd ~/vps-health && git pull && sudo bash install.sh`
+
 ## Add a new server (Ubuntu/Debian)
 
 1. In Telegram, create a **new bot** for that server: message @BotFather, send `/newbot`, copy the token.
